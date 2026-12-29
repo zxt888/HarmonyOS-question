@@ -15,11 +15,15 @@ export struct Top {
   // 排名：1,2,3调用
   @State
   list: QuestionScoreDisplay[] = []
+  private onUpdateTop: () => void = (): void => {
+    this.getUserTop()
+  }
   aboutToAppear(): void {
     this.getUserTop()
-    emitter.on("updateTop", () => {
-      this.getUserTop()
-    })
+    emitter.on("updateTop", this.onUpdateTop)
+  }
+  aboutToDisappear(): void {
+    emitter.off("updateTop", this.onUpdateTop)
   }
   async getUserTop() {
    this.list = await QuestionUserAllService.getAllUserTop()
